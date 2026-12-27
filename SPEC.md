@@ -48,16 +48,17 @@ build config (see §5).
 ## 3. Architecture — VM agent CLI
 
 ```
-agent (Ollie / Fabian) ──▶ CLI on VM ──▶ Gemini API (server-side key)
+agent (Ollie / Fabian) ──▶ CLI on VM ──▶ request file ──▶ agent writes analysis ──▶ CLI saves brief
                               │
                               ├─ reads/writes Project Brain files (workspace)
                               └─ writes draft briefs (markdown) for Devon
 ```
 
 - Single Node/TypeScript CLI, e.g. `ollie research|keywords|seo|persona|brief --client <slug>`.
-- Each command: load Project Brain → build prompt from salvaged module
-  prompt → one Gemini call → validate/shape output → write brief file →
-  append Activity Log entry. No long-running server required for MVP.
+- Each command (agent-invoked, primary — Devon 2026-12-27, no Gemini
+  key/external API/spend): load Project Brain → write request file →
+  calling Muse agent writes analysis → `--complete` saves brief →
+  append Activity Log entry. Mock mode is tests-only.
 - Optional later: local-only (127.0.0.1) dashboard reading the same
   files. Never bound to a public interface.
 - Deterministic where possible: file I/O, schema validation, and brief
