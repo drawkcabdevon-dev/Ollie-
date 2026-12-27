@@ -62,3 +62,6 @@ hooks/                         ← useLocalStorage
 - Style system: CSS variables in `index.html` + Tailwind utility classes + inline styles in components. No CSS modules.
 - Tests: none.
 - Lint/typecheck: not configured in scripts (though `tsc --noEmit` passes).
+
+## Update 2026-12-27 — agent mode (supersedes Gemini sections above)
+No Gemini key/spend (Devon). CLI `cli/ollie.mjs` request/complete; server binds 127.0.0.1:3000, `GET /api/ollie/clients` serves Project Brain + briefs from `~/workspace/ollie-agent` (OLLIE_HOME), `/api/gemini` returns 410. Dashboard/Persona/Market/SEO/Keywords/Strategy modules render `modules/AgentBriefs.tsx`. Public preview = dummy data only; real briefs never published.

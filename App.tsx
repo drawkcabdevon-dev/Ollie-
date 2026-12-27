@@ -4,6 +4,7 @@ import { useProject } from './contexts/ProjectContext';
 import Auth from './modules/Auth';
 import ProjectHub from './modules/ProjectHub';
 import Dashboard from './modules/Dashboard';
+import AgentBriefs from './modules/AgentBriefs';
 import Settings from './modules/Settings';
 import DataIntegrations from './modules/DataIntegrations';
 import ActivityLog from './modules/ActivityLog';
@@ -58,16 +59,16 @@ const App: React.FC = () => {
 
   const renderModule = () => {
     switch (activeModule) {
-      case 'dashboard': return <Dashboard />;
+      case 'dashboard': return <AgentBriefs />;
       case 'settings': return <Settings />;
       case 'data-integrations': return <DataIntegrations />;
       case 'activity-log': return <ActivityLog />;
-      case 'audience': return <PersonaLab />;
-      case 'market-radar': return <MarketRadar />;
+      case 'audience': return <AgentBriefs kind="persona" />;
+      case 'market-radar': return <AgentBriefs kind="research" />;
       case 'behavioral-hub': return <BehavioralIntelligenceHub />;
-      case 'page-performance-lab': return <PagePerformanceLab />;
-      case 'keyword-strategist': return <KeywordStrategist />;
-      case 'strategy-briefs': return <StrategyBriefs />;
+      case 'page-performance-lab': return <AgentBriefs kind="seo" />;
+      case 'keyword-strategist': return <AgentBriefs kind="keywords" />;
+      case 'strategy-briefs': return <AgentBriefs kind="brief" />;
       case 'campaign-planner': return <CampaignPlanner />;
       case 'website-dev': return <WebsiteBuilder />;
       case 'content-creator': return <ContentCreator />;

@@ -14,7 +14,7 @@ export type StrategicComponentPayload =
     | { strategy: 'persona'; data: Persona };
 
 async function callServerApi<T>(functionName: string, ...args: any[]): Promise<T> {
-    const response = await fetch('/api/gemini', {
+    throw new Error('Agent mode: use Ollie CLI briefs (Agent Briefs module). No Gemini key/spend.'); const response = await fetch('/api/ollie/disabled', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ functionName, args }),
