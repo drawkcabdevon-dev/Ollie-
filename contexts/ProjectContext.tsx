@@ -29,7 +29,8 @@ interface ProjectContextType {
 const ProjectContext = createContext<ProjectContextType | undefined>(undefined);
 
 export const ProjectProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [projects, setProjects] = useLocalStorage<Project[]>('projects', []);
+  const PRELOADED=["Don's Rental","Waymaker Taxi Services","Pristine Cleaning","Online Everywhere","Skullabore"].map((name,i)=>({id:'preloaded-'+i,name} as unknown as Project));
+  const [projects, setProjects] = useLocalStorage<Project[]>('projects', PRELOADED);
   const [activeProjectId, setActiveProjectId] = useLocalStorage<string | null>('activeProjectId', null);
   const [activeModule, setActiveModule] = useState<ModuleId>('dashboard');
   const [navigationPayload, setNavigationPayload] = useState<any>(null);
